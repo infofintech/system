@@ -1,6 +1,14 @@
 function replaceLineBreaks(input='') {
     return (input.toString('')).replace(/[\r\n]+/g,' ');
 }
+function escapeHtml(str) {
+    if (typeof str!=='string') { return ''; }
+    return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+function unescapeHtml(str) {
+    if (typeof str!=='string') { return ''; }
+    return str.replace(/&#039;/g,"'").replace(/&quot;/g,'"').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+}
 function snakeToCamel(str,delim='_') {
     var arr=str.split(delim);
     var res='',itemArr=[],letters=[];
